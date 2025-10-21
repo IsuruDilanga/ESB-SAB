@@ -1,0 +1,467 @@
+{
+	"info": {
+		"_postman_id": "d28a935b-517f-4cfe-8d77-ad48d8438805",
+		"name": "ESB SAB DSP",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_uid": "26972999-d28a935b-517f-4cfe-8d77-ad48d8438805"
+	},
+	"item": [
+		{
+			"name": "auth",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "b75e83e8-f4e1-478d-88b0-fccc82d83ed6",
+						"exec": [
+							"let responseData = pm.response.json();\r",
+							"pm.globals.set(\"customerId\", responseData.customerId); // Store in Global Variable\r",
+							"pm.globals.set(\"userID\", responseData.userID);\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"id": "65fccd86-e7a2-431e-9de8-d7e5c4809f76",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true,
+				"disableUrlEncoding": false
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"msgType\": 1,\r\n    \"lgnNme\": \"Testkyc1317\",\r\n    \"clientIp\":\"124.0.100.1\",\r\n    \"channel\": 101,\r\n    \"pwd\":\"PKJR+WLNU1VHA4HWQUYBJJVPYFZUNPCPU5MBH56SCHRI4UQPJVNUME7MBTCNDYHTCNXSKL9EI/BHIVRYLXEWG==\"\r\n}\r\n\r\n// {\r\n//     \"msgType\": 1,\r\n//     \"lgnNme\": \"pavimob\",\r\n//     \"clientIp\":\"124.0.100.1\",\r\n//     \"channel\": 101,\r\n//     \"pwd\":\"PKJR+WLNU1VHA4HWQUYBJJVPYFZUNPCPU5MBH56SCHRI4UQPJVNUME7MBTCNDYHTCNXSKL9EI/BHIVRYLXEWG==\"\r\n// }\r\n\r\n// {\r\n//     \"msgType\": 1,\r\n//     \"lgnNme\": \"odacc12\",\r\n//     \"clientIp\":\"124.0.100.1\",\r\n//     \"channel\": 101,\r\n//     \"pwd\":\"PJKJR+WLNU1VHA4HWQUYBJJVPYFZUNPCPU5MBH56SCHRI4UQPJVNUME7MBTCNDYHTCNXSKL9EI/BHIVRYLXEWG==\"\r\n// }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/Auth/Login",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"Auth",
+						"Login"
+					]
+				},
+				"description": "| **DFN Field** | **Type** | **Mandatory / Optional** | **Comment** |\n| --- | --- | --- | --- |\n| msgType | Numeric | Mandatory | msgType = 1  <br>Message Type |\n| channel | Numeric | Mandatory | channelID = 101 |\n| lgnNme | Alphanumeric | Mandatory | User Login Name |\n| pwd | Alphanumeric | Mandatory | User Password |"
+			},
+			"response": []
+		},
+		{
+			"name": "Forgot Password",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "3c41a9ee-b2df-41e6-8c84-33bdad7cd982",
+						"exec": [
+							"let responseData = pm.response.json();\r",
+							"pm.globals.set(\"customerId\", responseData.customerId); // Store in Global Variable\r",
+							"pm.globals.set(\"userID\", responseData.userID);\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "78ce99c1-b42b-40e8-8234-6fffb3695c74",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"msgType\": 337,\r\n    \"channel\": 101,\r\n    \"nic\":\"2342345678\",\r\n    \"newPassword\":\"552JR+WLNU1VHA4HWQUYBJJVPYFZUNPCPU5MBH56SCHRI4UQPJVNUME7MBTCNDYHTCNXSKL9EI/BHIVRYLXEWG==\"\r\n}\r\n\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/Auth/Password/Reset",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"Auth",
+						"Password",
+						"Reset"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "CheckIdAvalability",
+			"id": "683fdd16-1d83-4275-bdf7-fc831afd2fbf",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"msgType\": 335,\r\n    \"channel\": 101,\r\n    \"nic\": \"01325\",\r\n    \"mobile\": \"0715258410\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/Auth/CheckId",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"Auth",
+						"CheckId"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Customer Details",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "f7f0ba7d-9b11-46c7-9f50-1bca87026e4e",
+						"exec": [
+							"let customerId = pm.globals.get(\"customerId\");\r",
+							"let userID = pm.globals.get(\"userID\");"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "c82248b4-c0d5-4e93-b3cd-57c653b8b21f",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true,
+				"disableUrlEncoding": false
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"msgType\": 6,\r\n\t\"customerId\": {{customerId}},\r\n\t\"userID\": {{userID}}\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/Customer/Details",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"Customer",
+						"Details"
+					]
+				},
+				"description": "|  |  |  |  |\n| --- | --- | --- | --- |\n|  |  |  |  |\n|  |  |  |  |\n|  |  |  |  |"
+			},
+			"response": []
+		},
+		{
+			"name": "change password",
+			"id": "bad92a1a-b712-4cf5-a16b-f2e56dcd6468",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"msgType\": 404,\r\n    \"loginName\": \"pavimob\",\r\n    \"userID\": 1736,\r\n    \"currentPassword\": \"552JR+WLNU1VHA4HWQUYBJJVPYFZUNPCPU5MBH56SCHRI4UQPJVNUME7MBTCNDYHTCNXSKL9EI/BHIVRYLXEWG==\",\r\n    \"newPassword\": \"P4KJR+WLNU1VHA4HWQUYBJJVPYFZUNPCPU5MBH56SCHRI4UQPJVNUME7MBTCNDYHTCNXSKL9EI/BHIVRYLXEWG==\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/Auth/Password/Change",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"Auth",
+						"Password",
+						"Change"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Cash Account Details",
+			"id": "49d218d4-65a6-4a36-a23a-b5a6654e2b1b",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"msgType\": 338 ,\r\n\t\"customerId\": {{customerId}},\r\n\t\"userID\": {{userID}}\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/cash/account/details",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"cash",
+						"account",
+						"details"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "exchange rate",
+			"id": "1954d35e-5565-4b75-934b-7aa52473e857",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"msgType\": 308\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/exchange/rate",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"exchange",
+						"rate"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Bank Account",
+			"id": "e8dad438-0bd3-492f-a246-556f526c4ef8",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"msgType\": 6001,\r\n\t\"userID\": {{userID}}\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/bank/account/details",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"bank",
+						"account",
+						"details"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "cash transfer",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "41d1c0fc-96f3-4939-bfcf-79914003ba8c",
+						"exec": [
+							"let customerId = pm.globals.get(\"customerId\");\r",
+							"let userID = pm.globals.get(\"userID\");"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "10751676-1d22-4018-8d58-465daf291139",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"msgType\": 12,\r\n  \"transactionId\": 202507070002,\r\n  \"userId\": {{userID}},\r\n  \"customerId\": {{customerId}},\r\n  \"invAccNum\": 174,\r\n  \"toAccType\": \"Cash\",\r\n  \"toAccNum\": \"180\",\r\n  \"amount\": 2999,\r\n  \"currency\": \"SAR\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/Transaction/Transfer",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"Transaction",
+						"Transfer"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Bank Transfer",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "a4807120-6e08-4d67-bc28-351a515628f5",
+						"exec": [
+							"let customerId = pm.globals.get(\"customerId\");\r",
+							"let userID = pm.globals.get(\"userID\");"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "986c280e-e02f-4ff4-a679-daa57b8ee8cb",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"msgType\": 12,\r\n  \"transactionId\": 202507070002,\r\n  \"userId\": {{userID}},\r\n  \"customerId\": {{customerId}},\r\n  \"invAccNum\": 352,\r\n  \"toAccType\": \"Bank\",\r\n  \"toAccNum\": \"SA3444000000091126939645\",\r\n  \"amount\": 9999,\r\n  \"currency\": \"SAR\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{ESB_URL}}/Transaction/Transfer",
+					"host": [
+						"{{ESB_URL}}"
+					],
+					"path": [
+						"Transaction",
+						"Transfer"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "deposit withdrawal list",
+			"id": "8b6fd0f1-c4a8-40e7-b8fa-114b2056967e",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"msgType\": 470,\r\n\t\"customerId\": {{customerId}},\r\n\t\"userID\": {{userID}},\r\n    \"channel\": 101,\r\n    \"strDte\": \"01/01/2025\",\r\n    \"endDte\": \"22/09/2025\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/Transaction/CashTransferList/External",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"Transaction",
+						"CashTransferList",
+						"External"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "cash to cash transfer history list",
+			"id": "69d2f0b0-fb9f-4c60-8f6f-8ab76be5ebec",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"msgType\": 470,\r\n\t\"customerId\": {{customerId}},\r\n\t\"userID\": {{userID}},\r\n    \"channel\": 101,\r\n    \"strDte\": \"01/01/2025\",\r\n    \"endDte\": \"22/09/2025\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/Transaction/CashTransferList/Internal",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"Transaction",
+						"CashTransferList",
+						"Internal"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

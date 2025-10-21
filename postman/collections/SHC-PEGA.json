@@ -1,0 +1,289 @@
+{
+	"info": {
+		"_postman_id": "ff44dbcb-5b65-4b66-b7b9-0e75008bf0ce",
+		"name": "SHC-PEGA",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_uid": "26972999-ff44dbcb-5b65-4b66-b7b9-0e75008bf0ce"
+	},
+	"item": [
+		{
+			"name": "CheckId",
+			"id": "77029c29-6bb8-4943-a634-6ab440651f4d",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"msgTyp\": 335,\r\n    \"channel\": 102,\r\n    \"nic\": \"01325\",\r\n    \"mobile\":\"0715258410\"\r\n\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{ESB_URL}}/Auth/CheckId",
+					"host": [
+						"{{ESB_URL}}"
+					],
+					"path": [
+						"Auth",
+						"CheckId"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "CreateCustomer",
+			"id": "b382bd92-89f7-40db-94cc-5697ab54c9b9",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "tradeToken",
+						"value": "{{trade_token}}",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"msgType\": 336,\r\n    \"unqReqId\": \"O-3386\",\r\n    \"channel\": \"102\",\r\n    \"clientIp\": \"173.14.6.69\",\r\n    \"bankAccDetails\": [\r\n        {\r\n            \"bnkAcc\": \"SASAB01322\",\r\n            \"ibanNo\": \"215475867\",\r\n            \"accName\": \"beneficiary name is name\",\r\n            \"accType\": \"0\",\r\n            \"bnkAccCurr\": \"SAR\",\r\n            \"bnkName\": \"CHINA CONSTRUCTION BANK (NEW ZEALAND) LIMITED\",\r\n            \"bnkBranch\": \"Saudi British Bank\",\r\n            \"swiftCode\": \"SABBSARI\"\r\n        },\r\n        {\r\n            \"bnkAcc\": \"SASA01322\",\r\n            \"ibanNo\": \"215475867\",\r\n            \"accName\": \"beneficiary name is name\",\r\n            \"accType\": \"0\",\r\n            \"bnkAccCurr\": \"SAR\",\r\n            \"bnkName\": \"CHINA CONSTRUCTION BANK (NEW ZEALAND) LIMITED\",\r\n            \"bnkBranch\": \"Saudi British Bank\",\r\n            \"swiftCode\": \"SABBSARI\"\r\n        }\r\n    ],\r\n    \"tncSignedDateTime\": \"20250522114701\",\r\n    \"tncVersion\": \"OLAO_TandC_V1\",\r\n    \"IdDetails\": [\r\n        {\r\n            \"identityNumber\": \"01322\",\r\n            \"identityType\": \"1\",\r\n            \"IdIssueCountry\": \"JP\",\r\n            \"IdIssuePlace\": \"\",\r\n            \"idExpDate\": \"20290815000000\"\r\n        },\r\n        {\r\n            \"identityNumber\": \"N01322\",\r\n            \"identityType\": \"10\",\r\n            \"IdIssueCountry\": \"JP\",\r\n            \"IdIssuePlace\": \"\",\r\n            \"idExpDate\": \"20290820000000\"\r\n        }\r\n    ],\r\n    \"empStatus\": \"0\",\r\n    \"empProfession\": \"2\",\r\n    \"customerRefNo\": \"1122\",\r\n    \"cityEmp\": \"1\",\r\n    \"lastJobTitle\": \"lastJobTitle\",\r\n    \"firstName\": \"SHAHNU\",\r\n    \"firstNameAR\": \"SHAHNU\",\r\n    \"residenceType\": \"1\",\r\n    \"secondName\": \"SHAH\",\r\n    \"secondNameAR\": \"SHAHAR\",\r\n    \"thirdName\": \"Mansuriii\",\r\n    \"thirdNameAR\":\"MansuriiiAR\",\r\n    \"familyName\": \"Mansurii\",\r\n    \"familyNameAR\": \"MansuriiAR\",\r\n    \"gender\": \"Female\",\r\n    \"nationality\": \"SL\",\r\n    \"dob\": \"19800101\",\r\n    \"isBusinessOwner\": \"1\",\r\n    \"cob\": \"1\",\r\n    \"pob\": \"2\",\r\n    \"pobName\": \"pobCity\",\r\n    \"title\": \"6\",\r\n    \"anotherNationality\": \"1\",\r\n    \"otherNationality\": \"SA\",\r\n    \"maritalStatus\": \"4\",\r\n    \"employerPhnNumber\": \"1121\",\r\n    \"nod\": \"6\",\r\n    \"eduLevel\": \"7\",\r\n    \"otherEdu\":\"otherEdu\",\r\n    \"country\": \"IO\",\r\n    \"area\": \"iuhwi\",\r\n    \"city\": \"1\",\r\n    \"zip\": \"4000383\",\r\n    \"pobox\": \"121\",\r\n    \"streetName\": \"StreeName 1 assdasadawasdafawdasdafasdasd\",\r\n    \"streetName2\": \"StreetName 2 mmmmmmmmmmmmmmmmmmmmmmmmmmm\",\r\n    \"waselStreet\": \"tower address tower\",\r\n    \"buildingNo\": \"121\",\r\n    \"additionalNo\": \"121\",\r\n    \"expectedDeposits\": \"11\",\r\n    \"expectedWithdrawals\": \"220\",\r\n    \"fax\": \"1212\",\r\n    \"unitsNo\": \"tower aprtments\",\r\n    \"mobileNo\": \"0715258410\",\r\n    \"areaCodeMobile\": \"+65\",\r\n    \"otherPhoneNo\": \"83475784356\",\r\n    \"areaCodeOtherPhone\": \"+28\",\r\n    \"email\": \"shah@meta.com\",\r\n    \"preferredCallingMethod\": \"2\",\r\n    \"preferredLanguage\": \"AR\",\r\n    \"netWorth\": \"6\",\r\n    \"annualIncome\": \"5\",\r\n    \"sourceWealthAmt\": \"6\",\r\n    \"monthlyIncome\": \"5\",\r\n    \"isOtherIncome\": \"1\",\r\n    \"otherIncome\": \"3\",\r\n    \"dirOrOff\": \"0\",\r\n    \"isRoyalFamily\": \"1\",\r\n    \"isBusinessNature\": \"1\",\r\n    \"isProminentJob\": \"0\",\r\n    \"pep\": \"1\",\r\n    \"reason\": \"3\",\r\n    \"customerCountryId\": \"RW\",\r\n    \"isIMVisaOrPR\": \"1\",\r\n    \"isTaxResident\": \"1\",\r\n    \"hasTaxIdentificationNum\": \"1\",\r\n    \"hasImportExportBusiness\": \"1\",\r\n    \"hasJewelryMetals\":\"1\",\r\n    \"tin\": \"1111\",\r\n    \"isUsCitizen\":\"1\",\r\n    \"usTaxPurposes\":\"1\",\r\n    \"fatcaStatus\": \"2\",\r\n    \"otherCertify\": \"2\",\r\n    \"otherCertifyRecipient\": \"1\",\r\n    \"sendDividends\": \"2\",\r\n    \"otherSendDividendsRecipient\": \"1\",\r\n    \"sendSalesProceed\": \"2\",\r\n    \"otherSendSalesProceedRecipient\": \"1\",\r\n    \"cashAccDetails\": [\r\n        {\r\n            \"cashAccCurr\": \"\"\r\n        },\r\n        {\r\n            \"cashAccCurr\": \"SAR\"\r\n        }\r\n    ],\r\n    \"isQI\": \"0\",\r\n    \"isBeneficiaryOwner\": \"1\",\r\n    \"beneficiaryOwner\": \"1\",\r\n    \"relationship\": \"relationship\",\r\n    \"invExp\": \"2\",\r\n    \"invObjec\": \"1\",\r\n    \"financeExp\": \"1\",\r\n    \"otherPracticalFinanceExp\": \"1\",\r\n    \"profCertificates\": \"1\",\r\n    \"marketSegment\": \"1\",\r\n    \"clientClass\": \"4\",\r\n    \"ipoSubType\": \"9\",\r\n    \"ipoQualifyCode\": \"11\",\r\n    \"ipoQualifyType\":\"10\",\r\n    \"invAccOtherCom\": \"3\",\r\n    \"clientPreferedInvest\": \"1\",\r\n    \"foreignCurrency\": \"EUR, CAD, INR\",\r\n    \r\n    \"sharesHighRisk\": 10,\r\n    \"privateEquityHighRisk\": 20,\r\n    \"realEstateHighRisk\": 30,\r\n    \"privateCreditHighRisk\": 40,\r\n    \"debtInstrmntsHighRisk\": 50,\r\n    \"altInvestmentsHighRisk\": 60,\r\n    \"derivativesHighRisk\": 70,\r\n    \"depositHighRisk\": 80,\r\n    \"sharesVal\": 90,\r\n    \"privateEquityVal\": 100,\r\n    \"realEstateVal\": 110,\r\n    \"privateCreditVal\": 120,\r\n    \"debtInstrmntsVal\": 130,\r\n    \"altInvestmentsVal\": 140,\r\n    \"derivativesVal\": 150,\r\n    \"depositVal\": 160,\r\n    \"empProfesssion\": \"empProfesssion\",\r\n    \"jobTitle\": \"jobTitle\",\r\n    \"nameEmp\": \"nameEmp\",\r\n    //\"empStartDate\": \"20251010\",\r\n    \"empStartDate\": \"20251010\",\r\n    \"empStartDatehijri\": null,\r\n    \"employerPhnNum\": \"0715258410\",\r\n    \"countryEmp\": \"JP\",\r\n    \"zipCodeNoEmp\": \"1122\",\r\n    \"areaCodeHomeTel\": \"+10\",\r\n    \"homeTel\": \"1231231\",\r\n    \"empAddress\": \"empAddress\",\r\n    \"ownBusiness\": \"ownBusiness\",\r\n    \"relatedIndustry\": \"relatedIndustry\",\r\n    \"lastposition\": \"lastposition\",\r\n    \"empRetireDate\": \"20251010\",\r\n    \"otherEmployment\": \"otherEmployment\",\r\n    \"riskRating\": \"2\",\r\n    \"scc\": \"2\",\r\n    \"pegaSpecificData\": \"{\\n\\\"EmpoymentStatus\\\":\\\"2\\\"\\n,\\\"pxObjClass\\\":\\\"SABB-Data-OMS-Party\\\"\\n,\\\"AdditionalTaxInformation\\\":{\\n\\\"CustomerCountryId\\\":\\\"JP\\\"\\n,\\\"EquivalentID\\\":\\\"3\\\"\\n,\\\"HasTaxIdentificationNum\\\":\\\"0\\\"\\n,\\\"isIMVisaOrPR\\\":\\\"1\\\"\\n,\\\"isTaxResidence\\\":\\\"0\\\"\\n,\\\"pxObjClass\\\":\\\"SABB-Data-OMS-Tax\\\"\\n,\\\"CRSDetails\\\":{\\n\\\"pxObjClass\\\":\\\"PegaFS-Data-CRS-Residence\\\"\\n}\\n}\\n,\\\"AdditionalTaxList\\\":[ \\n{\\n\\\"CustomerCountryId\\\":\\\"JP\\\"\\n,\\\"EquivalentID\\\":\\\"3\\\"\\n,\\\"HasTaxIdentificationNum\\\":\\\"No\\\"\\n,\\\"IsIMVisaOrPR\\\":\\\"Yes\\\"\\n,\\\"IsTaxResident\\\":\\\"No\\\"\\n,\\\"pxObjClass\\\":\\\"SABB-Invest-Data-Tax\\\"\\n,\\\"TaxCountry\\\":\\\"JP\\\"\\n,\\\"CRSDetails\\\":{\\n\\\"pxObjClass\\\":\\\"PegaFS-Data-CRS-Residence\\\"\\n,\\\"Reason\\\":\\\"No, I have applied for a TIN but have not yet received one\\\"\\n}\\n}\\n] \\n,\\\"BusinessOwnerDetails\\\":{\\n\\\"pxObjClass\\\":\\\"SABB-Data-OMS-EmploymentHistory\\\"\\n,\\\"Address\\\":{\\n\\\"pxObjClass\\\":\\\"PegaFS-Data-Address\\\"\\n}\\n}\\n,\\\"cashAccDetails\\\":[ \\n{\\n\\\"pxObjClass\\\":\\\"SingleValue\\\"\\n}\\n,{\\n\\\"pxObjClass\\\":\\\"SingleValue\\\"\\n,\\\"value\\\":\\\"USD\\\"\\n}\\n] \\n,\\\"ContactDetails\\\":{\\n\\\"Additionalemailaddress\\\":\\\"shaha@amazon.com\\\"\\n,\\\"AdditionalMobileNumber\\\":\\\"83475784356\\\"\\n,\\\"AreaCodeAdditionalMobileNum\\\":\\\"+28\\\"\\n,\\\"Code\\\":\\\"+65\\\"\\n,\\\"ContactTypeEmail\\\":\\\"true\\\"\\n,\\\"ContactTypePhone\\\":\\\"false\\\"\\n,\\\"EmailAddress\\\":\\\"shah@meta.com\\\"\\n,\\\"Language\\\":\\\"AR\\\"\\n,\\\"MobileNumber\\\":\\\"+6589473874837\\\"\\n,\\\"NotiPref\\\":\\\"2\\\"\\n,\\\"pxObjClass\\\":\\\"SABB-Data-OMS-Party-Ind\\\"\\n}\\n,\\\"CustodianInfo\\\":{\\n\\\"Certificate\\\":\\\"2\\\"\\n,\\\"Dividend\\\":\\\"2\\\"\\n,\\\"IsCustodian\\\":\\\"No\\\"\\n,\\\"pxObjClass\\\":\\\"SABB-Invest-Data-CustodianInfo\\\"\\n,\\\"SalesIncome\\\":\\\"2\\\"\\n}\\n,\\\"CustomerAddressDetails\\\":{\\n\\\"AddressLine3\\\":\\\"foor is floor\\\"\\n,\\\"City\\\":\\\"Burj al Arab\\\"\\n,\\\"Country\\\":\\\"EG\\\"\\n,\\\"DistrictName\\\":\\\"iuhwi\\\"\\n,\\\"PostalCode\\\":\\\"4000383\\\"\\n,\\\"pxObjClass\\\":\\\"SABB-Data-Address\\\"\\n,\\\"RegionName\\\":\\\"abu dhabi regions\\\"\\n,\\\"StreetName\\\":\\\"tower address tower\\\"\\n,\\\"UnitNbrE\\\":\\\"tower aprtments\\\"\\n}\\n,\\\"EmployeeDetails\\\":{\\n\\\"pxObjClass\\\":\\\"SABB-Data-OMS-EmploymentHistory\\\"\\n,\\\"Address\\\":{\\n\\\"pxObjClass\\\":\\\"PegaFS-Data-Address\\\"\\n}\\n}\\n,\\\"FinancialInformation\\\":{\\n\\\"AnnualIncome\\\":\\\"5\\\"\\n,\\\"IsOtherIncomeTxt\\\":\\\"1\\\"\\n,\\\"MonthIncome\\\":\\\"5\\\"\\n,\\\"NetWorthNonSAR\\\":\\\"6\\\"\\n,\\\"OtherIncomeSrc\\\":\\\"5,3,1\\\"\\n,\\\"pxObjClass\\\":\\\"SABB-Data-OMS-Financial\\\"\\n,\\\"TotalMonthlyExpenses\\\":\\\"5\\\"\\n}\\n,\\\"IdDetails\\\":[ \\n{\\n\\\"IdExpDate\\\":\\\"20250531\\\"\\n,\\\"IdExpDateStr\\\":\\\"20250531\\\"\\n,\\\"IdIssueCountry\\\":\\\"JP\\\"\\n,\\\"Idno\\\":\\\"Q8748347\\\"\\n,\\\"IdType\\\":\\\"10\\\"\\n,\\\"pxObjClass\\\":\\\"SABB-Invest-Data-IdDetails\\\"\\n}\\n] \\n,\\\"InvestmentPortfolio\\\":{\\n\\\"DebtInvstratio\\\":\\\"51-75%\\\"\\n,\\\"Duration\\\":\\\"More than 5 years\\\"\\n,\\\"ExistingPortfoliovalue\\\":\\\"9384347\\\"\\n,\\\"ForeignCurrencyTxt\\\":\\\"EUR, CAD, INR\\\"\\n,\\\"InvCountries\\\":\\\"IE, DK, ES\\\"\\n,\\\"InvstGoalAmt\\\":\\\"384783\\\"\\n,\\\"InvstNonKSAValue\\\":\\\"83473\\\"\\n,\\\"InvstObjective\\\":\\\"3,4,6,6\\\"\\n,\\\"InvstRedeem\\\":\\\"More than 5 Years\\\"\\n,\\\"IsExistingPortfolio\\\":\\\"true\\\"\\n,\\\"IsInvstNonKSA\\\":\\\"true\\\"\\n,\\\"PreferAssetTxt\\\":\\\"1\\\"\\n,\\\"pxObjClass\\\":\\\"SABB-Data-OMS-Portfolio\\\"\\n,\\\"RiskApatite\\\":\\\"2\\\"\\n,\\\"ExistingInvestBreakdown\\\":{\\n\\\"DerivativeContracts\\\":\\\"5\\\"\\n,\\\"FixedIncome\\\":\\\"5\\\"\\n,\\\"InvestmentTotal\\\":\\\"100\\\"\\n,\\\"MoneyMrkt\\\":\\\"5\\\"\\n,\\\"OtherInvestment\\\":\\\"5\\\"\\n,\\\"PrivateCredit\\\":\\\"5\\\"\\n,\\\"PrivateEquity\\\":\\\"30\\\"\\n,\\\"PublicEquity\\\":\\\"40\\\"\\n,\\\"pxObjClass\\\":\\\"SABB-Invest-Data-Asset\\\"\\n,\\\"Realestate\\\":\\\"5\\\"\\n}\\n,\\\"TargetInvestBreakdown\\\":{\\n\\\"DerivativeContracts\\\":\\\"4\\\"\\n,\\\"FixedIncome\\\":\\\"4\\\"\\n,\\\"InvestmentTotal\\\":\\\"100\\\"\\n,\\\"MoneyMrkt\\\":\\\"20\\\"\\n,\\\"OtherInvestment\\\":\\\"4\\\"\\n,\\\"PrivateCredit\\\":\\\"4\\\"\\n,\\\"PrivateEquity\\\":\\\"30\\\"\\n,\\\"PublicEquity\\\":\\\"30\\\"\\n,\\\"pxObjClass\\\":\\\"SABB-Invest-Data-Asset\\\"\\n,\\\"Realestate\\\":\\\"4\\\"\\n}\\n}\\n,\\\"MainTaxInformation\\\":{\\n\\\"pxObjClass\\\":\\\"SABB-Data-OMS-Tax\\\"\\n,\\\"FatcaDetails\\\":{\\n\\\"pxObjClass\\\":\\\"SABB-Data-OMS-Tax-Fatca\\\"\\n,\\\"SSN\\\":\\\"3847r68437684\\\"\\n,\\\"USFATCAReportable\\\":\\\"2\\\"\\n}\\n}\\n,\\\"OtherProfessionDetails\\\":{\\n\\\"Description\\\":\\\"Other Profession\\\"\\n,\\\"EmpStatus\\\":\\\"Other\\\"\\n,\\\"OtherEmployment\\\":\\\"Other Profession\\\"\\n,\\\"pxObjClass\\\":\\\"SABB-Data-OMS-EmploymentHistory\\\"\\n}\\n,\\\"PersonalInformation\\\":{\\n\\\"CountryOfBirth\\\":\\\"JP\\\"\\n,\\\"CountryOfCitizenship\\\":\\\"JP\\\"\\n,\\\"CountryOfNationality\\\":\\\"JP\\\"\\n,\\\"CountryOfRegistration\\\":\\\"1\\\"\\n,\\\"FamilyNameEng\\\":\\\"Mansurii\\\"\\n,\\\"FirstName\\\":\\\"SHAHNU\\\"\\n,\\\"Gender\\\":\\\"Female\\\"\\n,\\\"IDIqamaIssueDateHijri\\\":\\\"1970-01-01\\\"\\n,\\\"LastName\\\":\\\"Mansuriii\\\"\\n,\\\"LevelOfEducation\\\":\\\"4\\\"\\n,\\\"MaritalStatus\\\":\\\"4\\\"\\n,\\\"MiddleName\\\":\\\"SHAH\\\"\\n,\\\"NumberOfDependents\\\":\\\"6\\\"\\n,\\\"PlaceOfBirth\\\":\\\" Inokushi\\\"\\n,\\\"pxObjClass\\\":\\\"SABB-Data-OMS-Party-Ind\\\"\\n,\\\"Title\\\":\\\"6\\\"\\n}\\n,\\\"QInvestor\\\":{\\n\\\"ClientType\\\":\\\"High Net Worth Individual\\\"\\n,\\\"Criteria\\\":\\\"Criteria5\\\"\\n,\\\"CustomerClassification\\\":\\\"Qualified\\\"\\n,\\\"FinSecurityInvstdYrs\\\":\\\"FinSecurityInvstdYrs4\\\"\\n,\\\"FinSecurtiesVolume\\\":\\\"FinSecurtiesVolume1\\\"\\n,\\\"HasMarginTransctnsHstry\\\":\\\"false\\\"\\n,\\\"InvestmentType\\\":\\\"Directly\\\"\\n,\\\"Invstmntknwldgeexp\\\":\\\"2\\\"\\n,\\\"IPOClassification\\\":\\\"11\\\"\\n,\\\"IsBeneficialownrofaccntTxt\\\":\\\"1\\\"\\n,\\\"IspastfiveyrsfnanclsecTxt\\\":\\\"1\\\"\\n,\\\"IspracticalExpTxt\\\":\\\"1\\\"\\n,\\\"IsProfDegree\\\":\\\"false\\\"\\n,\\\"IsQualifiedInvestor\\\":\\\"0\\\"\\n,\\\"NomuFlag\\\":\\\"Enabled\\\"\\n,\\\"PastInvstmntHstry\\\":\\\"Privateequity,Moneymarket\\\"\\n,\\\"pxObjClass\\\":\\\"SABB-Data-OMS-QInvestor\\\"\\n,\\\"SourceOfFunds\\\":\\\"Other\\\"\\n,\\\"SubscriptionType\\\":\\\"9\\\"\\n,\\\"TotalvolumeofTrans\\\":\\\"35455\\\"\\n}\\n,\\\"RetirementDetails\\\":{\\n\\\"pxObjClass\\\":\\\"SABB-Data-OMS-EmploymentHistory\\\"\\n}\\n,\\\"RiskProfile\\\":{\\n\\\"IsBenefecialOwnerReltnshipTxt\\\":\\\"1\\\"\\n,\\\"IsBoardOfDirectorTxt\\\":\\\"1\\\"\\n,\\\"IsBusinessNatureJLRATxt\\\":\\\"0\\\"\\n,\\\"IsCliententrustedTxt\\\":\\\"1\\\"\\n,\\\"IsMemberofLstdCmpnyTxt\\\":\\\"0\\\"\\n,\\\"IsPEPTxt\\\":\\\"1\\\"\\n,\\\"IsProminentJobTxt\\\":\\\"1\\\"\\n,\\\"IsRoyalFamilyMemberTxt\\\":\\\"1\\\"\\n,\\\"pxObjClass\\\":\\\"SABB-Data-OMS-RiskProfile\\\"\\n}\\n,\\\"SCCEDD\\\":{\\n\\\"AMLRiskRating\\\":\\\"2\\\"\\n,\\\"pxObjClass\\\":\\\"SABB-Invest-Data-SCCEDD\\\"\\n,\\\"pyNote\\\":\\\"SHAH EDD PASS\\\"\\n,\\\"SCC\\\":\\\"No\\\"\\n,\\\"SCCCAgntRelationIdentified\\\":\\\"No\\\"\\n,\\\"SCCCAgntRelationIdentifiedNotes\\\":\\\"hvgh\\\"\\n,\\\"SCCClientAgentsIdentified\\\":\\\"Yes\\\"\\n,\\\"SCCClientAgentsIdentifiedNotes\\\":\\\"hgvghv\\\"\\n,\\\"SCCClientMoneyLaundering\\\":\\\"Yes\\\"\\n,\\\"SCCClientMoneyLaunderingRemarks\\\":\\\"hggf\\\"\\n,\\\"SCCClientRiskConcern\\\":\\\"No\\\"\\n,\\\"SCCClientRiskConcernRemarks\\\":\\\"jhbhjb\\\"\\n,\\\"SCCCustBusinessActivityNotes\\\":\\\"hgvgh\\\"\\n,\\\"SCCCustHighRiskCategorizedNotes\\\":\\\"hgv\\\"\\n,\\\"SCCCustomerBusinessActivity\\\":\\\"Yes\\\"\\n,\\\"SCCCustomerHighRiskCategorized\\\":\\\"No\\\"\\n,\\\"SCCCustomerOwnership\\\":\\\"No\\\"\\n,\\\"SCCCustOwnershipNotes\\\":\\\"gvghv\\\"\\n,\\\"SCCHighRiskCategoryNotes\\\":\\\"gvghv\\\"\\n,\\\"SCCHighRiskCatergory\\\":\\\"Yes\\\"\\n,\\\"SCCHighRiskClassified\\\":\\\"No\\\"\\n,\\\"SCCHighRiskClassifiedRemarks\\\":\\\"jvhjhb\\\"\\n,\\\"SCCLacksGeneralKnowledge\\\":\\\"No\\\"\\n,\\\"SCCLacksGeneralKnowledgeRemarks\\\":\\\"ytytj\\\"\\n,\\\"SCCNegativeClientInfo\\\":\\\"Yes\\\"\\n,\\\"SCCNegativeClientInfoRemarks\\\":\\\"ghfghf\\\"\\n,\\\"SCCOwnersOfJuristicEntry\\\":\\\"Yes\\\"\\n,\\\"SCCOwnersOfJuristicEntryNotes\\\":\\\"ghvghvg\\\"\\n,\\\"SCCUnrelatedBusinessStartegy\\\":\\\"No\\\"\\n,\\\"SCCUnrelatedBusinessStrgyRemarks\\\":\\\"jhbhjb\\\"\\n,\\\"SSCCustomerRiskAssessment\\\":\\\"No\\\"\\n,\\\"SSCCustRiskAssessmentNotes\\\":\\\"ghvghv\\\"\\n,\\\"SSCKYCHesitant\\\":\\\"Yes\\\"\\n,\\\"SSCKYCHesitantRemarks\\\":\\\"tyt\\\"\\n}\\n,\\\"SelfEmployedDetails\\\":{\\n\\\"pxObjClass\\\":\\\"SABB-Data-OMS-EmploymentHistory\\\"\\n}\\n}\\n\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{ESB_URL}}/Auth/CreateCustomer",
+					"host": [
+						"{{ESB_URL}}"
+					],
+					"path": [
+						"Auth",
+						"CreateCustomer"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Login",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "2f2bf36b-03f9-4dd0-821e-46b61bca4fc5",
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Your test name\", function () {\r",
+							"    var jsonData = pm.response.json();\r",
+							"    console.log(jsonData);\r",
+							"    pm.environment.set(\"trade_token\", jsonData.tradeToken);\r",
+							"    pm.environment.set(\"refresh_token\", jsonData.refreshToken);\r",
+							"    pm.environment.set(\"cust_id\", jsonData.customerId);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "3f53fa1c-d1bd-4e45-acee-34174eb3163a",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"msgType\": 1,\r\n    \"lgnNme\": \"pavimob\",\r\n    \"channel\": 102,\r\n    \"pwd\": \"PJKJR+WLNU1VHA4HWQUYBJJVPYFZUNPCPU5MBH56SCHRI4UQPJVNUME7MBTCNDYHTCNXSKL9EI/BHIVRYLXEWG==\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{ESB_URL}}/Auth/Login",
+					"host": [
+						"{{ESB_URL}}"
+					],
+					"path": [
+						"Auth",
+						"Login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "New Order",
+			"id": "f40a810b-fd0b-4ca6-b371-9f84bcf3f601",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "tradeToken",
+						"value": "{{trade_token}}",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"msgType\": 2,\r\n    \"symbol\": \"DFM\",\r\n    \"exg\": \"DFM\",\r\n    \"ordTyp\": 2,\r\n    \"ordSide\": 1,\r\n    \"price\": \"15.50\",\r\n    \"ordQty\": 50,\r\n    \"tif\": 0,\r\n    \"disQty\": 0,\r\n    \"minQty\": 0,\r\n    \"tradeDate\": \"20240710\",\r\n    \"dayOrd\": 0,\r\n    \"tradingAccId\": {{trading_acc_id}},\r\n    \"marketCode\": \"ALL\",\r\n    \"instruTyp\": 0\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{ESB_URL}}/Order/New",
+					"host": [
+						"{{ESB_URL}}"
+					],
+					"path": [
+						"Order",
+						"New"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "CreateLogin",
+			"id": "d44ebdfd-ca66-46b8-b64d-ce4b907b827d",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"msgType\": 115,\r\n    \"channel\": 30,\r\n    \"unqReqId\": \"1122135\",\r\n    \"customerId\": \"11282290\",\r\n    \"lgnNme\": \"kyctest1319\",\r\n    \"password\": \"PKJR+WLNU1VHA4HWQUYBJJVPYFZUNPCPU5MBH56SCHRI4UQPJVNUME7MBTCNDYHTCNXSKL9EI/BHIVRYLXEWG==\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{ESB_URL}}/Auth/Login/Create",
+					"host": [
+						"{{ESB_URL}}"
+					],
+					"path": [
+						"Auth",
+						"Login",
+						"Create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Kyc Details Update",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "90a81e4b-7fc3-4515-a1ff-792acfd00a4c",
+						"exec": [
+							"let customerId = pm.globals.get(\"customerId\");\r",
+							"let userID = pm.globals.get(\"userID\");"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"id": "fd8a56eb-0604-4a08-a19e-1291e967d23b",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"msgType\": 469,\r\n    \"customerId\": {{customerId}},\r\n    \"userId\": {{userID}},\r\n    \"unqReqId\": \"3386\",\r\n    \"channel\": \"102\",\r\n    \"clientIp\": \"173.14.6.69\",\r\n    //\"tncSignedDateTime\": \"05/05/2025\",\r\n    \"tncSignedDateTime\": \"20250522114702\",\r\n    \"tncVersion\": \"OLAO_TandC_V1\",\r\n    \"kycClientIp\": \"173.14.6.69\",\r\n    \"kycSignedDateTime\": \"20250522114701\",\r\n    \"kycTncVersion\": \"OLAO_TandC_V1\",\r\n    \"IdDetails\": [\r\n        {\r\n            \"identityNumber\": \"N00020\",\r\n            \"identityType\": \"10\",\r\n            \"IdIssueCountry\": \"JP\",\r\n            \"IdIssuePlace\": \"\",\r\n            \"idExpDate\": \"20290815000000\"\r\n        }\r\n    ],\r\n    \"empStatus\": \"0\",\r\n    \"lastJobTitle\": \"lastKYC\",\r\n    \"firstName\": \"AAA3\",\r\n    \"firstNameAR\": \"Arabic\",\r\n    \"secondName\": \"SHAH\",\r\n    \"secondNameAR\": \"SHAHAR\",\r\n    \"thirdName\": \"Mansuriii\",\r\n    \"residenceType\": \"2\",\r\n    \"thirdNameAR\": \"MansuriiiAR\",\r\n    \"familyNameAR\": \"\",\r\n    \"gender\": \"Female\",\r\n    \"nationality\": \"JP\",\r\n    \"dob\": \"19800101000044\",\r\n    \"cob\": \"1\",\r\n    \"pob\": \"1\",\r\n    \"title\": \"1\",\r\n    \"anotherNationality\": \"1\",\r\n    \"otherNationality\": \"SL\",\r\n    \"maritalStatus\": \"3\",\r\n    \"nod\": \"2\",\r\n    \"eduLevel\": \"7\",\r\n    \"otherEdu\": \"otherKyc1\",\r\n    \"homeTel\": \"12211\",\r\n    \"country\": \"IO\",\r\n    \"area\": \"KycArea2\",\r\n    \"city\": \"2\",\r\n    \"zip\": \"121212\",\r\n    \"pobox\": \"222\",\r\n    \"streetName\": \"StreeName 3\",\r\n    \"streetName2\": \"StreetName 3\",\r\n    \"waselStreet\": \"tower address ky\",\r\n    \"buildingNo\": \"3334\",\r\n    \"additionalNo\": \"121\",\r\n    \"fax\": \"12\",\r\n    \"unitsNo\": \"towerKyc1\",\r\n    \"mobileNo\": \"0715258410\",\r\n    \"areaCodeMobile\": \"+75\",\r\n    \"otherPhoneNo\": \"111144477\",\r\n    \"areaCodeOtherPhone\": \"+15\",\r\n    \"email\": \"aaa@meta.com\",\r\n    \"preferredCallingMethod\": \"2\",\r\n    \"preferredLanguage\": \"EN\",\r\n    \"netWorth\": \"7\",\r\n    \"annualIncome\": \"6\",\r\n    \"expectedDeposits\" : \"6\",\r\n    \"expectedWithdrawals\": \"7\",\r\n    \"sourceWealthAmt\": \"4\",\r\n    \"areaCodeHomeTel\": \"+15\",\r\n    \"monthlyIncome\": \"6\",\r\n    \"isOtherIncome\": \"1\",\r\n    \"otherIncome\": \"3\",\r\n    \"dirOrOff\": \"1\",\r\n    \"isRoyalFamily\": \"1\",\r\n    \"isBusinessNature\": \"1\",\r\n    \"isProminentJob\": \"1\",\r\n    \"pep\": \"0\",\r\n    \"reason\": \"2\",\r\n    \"customerCountryId\": \"JP\",\r\n    \"isIMVisaOrPR\": \"0\",\r\n    \"isTaxResident\": \"1\",\r\n    \"isUsCitizen\": \"0\",\r\n    \"usTaxPurposes\" : \"0\",\r\n    \"hasTaxIdentificationNum\": \"0\",\r\n    \"tin\": \"2222\",\r\n    \"fatcaStatus\": \"1\",\r\n    \"otherCertify\": \"2\",\r\n    \"otherCertifyRecipient\": \"2\",\r\n    \"sendDividends\": \"2\",\r\n    \"otherSendDividendsRecipient\": \"2\",\r\n    \"sendSalesProceed\": \"2\",\r\n    \"otherSendSalesProceedRecipient\": \"2\",\r\n    \"cashAccDetails\": [\r\n        {\r\n            \"cashAccCurr\": \"\"\r\n        },\r\n        {\r\n            \"cashAccCurr\": \"SAR\"\r\n        }\r\n    ],\r\n    \"isQI\": \"1\",\r\n    \"isBeneficiaryOwner\": \"1\",\r\n    \"beneficiaryOwner\": \"aa\",\r\n    \"relationship\": \"relationshipKyc\",\r\n    \"invExp\": \"3\",\r\n    \"financeExp\": \"2\",\r\n    \"otherPracticalFinanceExp\": \"0\",\r\n    \"profCertificates\": \"2\",\r\n    \"marketSegment\": \"1\",\r\n    \"clientClass\": \"3\",\r\n    \"ipoSubType\": \"8\",\r\n    \"ipoQualifyCode\": \"10\",\r\n    \"ipoQualifyType\" : \"5\",\r\n    \"invAccOtherCom\": \"3\",\r\n    \"clientPreferedInvest\": \"1\",\r\n    \"foreignCurrency\": \"AED, CAD, INR\",\r\n    \"invObjec\": \"3\",\r\n    \"sharesHighRisk\": 6,\r\n    \"privateEquityHighRisk\": 6,\r\n    \"realEstateHighRisk\": 6,\r\n    \"privateCreditHighRisk\": 7,\r\n    \"debtInstrmntsHighRisk\": 6,\r\n    \"altInvestmentsHighRisk\": 6,\r\n    \"derivativesHighRisk\": 6,\r\n    \"depositHighRisk\": 6,\r\n    \"sharesVal\": 6,\r\n    \"privateEquityVal\": 6,\r\n    \"realEstateVal\": 6,\r\n    \"privateCreditVal\": 7,\r\n    \"fixedIncome\": 6,\r\n    \"debtInstrmntsVal\": 6,\r\n    \"altInvestmentsVal\": 6,\r\n    \"derivativesVal\": 6,\r\n    \"depositVal\": 6,\r\n    \"empProfession\": \"1\",\r\n    \"isBusinessOwner\": \"1\",\r\n    \"jobTitle\": \"JobKyc\",\r\n    \"nameEmp\": \"testKyc\",\r\n    \"employerPhnNumber\": \"112\",\r\n    //\"empStartDate\": \"20250505\",\r\n    \"cityEmp\": \"2\",\r\n    \"empStartDate\": \"06/05/2025\",\r\n    \"empStartDatehijri\": null,\r\n    \"employerPhnNum\": null,\r\n    \"countryEmp\": \"IO\",\r\n    \"zipCodeNoEmp\": \"1112\",\r\n    \"empAddress\": \"empAddressKyc1\",\r\n    \"ownBusiness\": \"ownBusKyc1\",\r\n    \"relatedIndustry\": \"relatedKyc\",\r\n    \"hasImportExportBusiness\": \"0\",\r\n    \"hasJewelryMetals\":\"0\",\r\n    \"lastposition\": \"\",\r\n    //\"empRetireDate\": \"20250505\",\r\n    \"empRetireDate\": \"06/05/2025\",\r\n    \"otherEmployment\": \"otherEmpKyc1\",\r\n    \"riskRating\": \"1\",\r\n    \"scc\": \"1\",\r\n    \"pegaSpecificData\": \"{\\n\\\"EmpoymentStatus\\\":\\\"2\\\"\\n,\\\"pxObjClass\\\":\\\"SABB-Data-OMS-Party\\\"\\n,\\\"AdditionalTaxInformation\\\":{\\n\\\"CustomerCountryId\\\":\\\"JP\\\"\\n,\\\"EquivalentID\\\":\\\"3\\\"\\n,\\\"HasTaxIdentificationNum\\\":\\\"0\\\"\\n,\\\"isIMVisaOrPR\\\":\\\"1\\\"\\n,\\\"isTaxResidence\\\":\\\"0\\\"\\n,\\\"pxObjClass\\\":\\\"SABB-Data-OMS-Tax\\\"\\n,\\\"CRSDetails\\\":{\\n\\\"pxObjClass\\\":\\\"PegaFS-Data-CRS-Residence\\\"\\n}\\n}\\n,\\\"AdditionalTaxList\\\":[ \\n{\\n\\\"CustomerCountryId\\\":\\\"JP\\\"\\n,\\\"EquivalentID\\\":\\\"3\\\"\\n,\\\"HasTaxIdentificationNum\\\":\\\"No\\\"\\n,\\\"IsIMVisaOrPR\\\":\\\"Yes\\\"\\n,\\\"IsTaxResident\\\":\\\"No\\\"\\n,\\\"pxObjClass\\\":\\\"SABB-Invest-Data-Tax\\\"\\n,\\\"TaxCountry\\\":\\\"JP\\\"\\n,\\\"CRSDetails\\\":{\\n\\\"pxObjClass\\\":\\\"PegaFS-Data-CRS-Residence\\\"\\n,\\\"Reason\\\":\\\"No, I have applied for a TIN but have not yet received one\\\"\\n}\\n}\\n] \\n,\\\"BusinessOwnerDetails\\\":{\\n\\\"pxObjClass\\\":\\\"SABB-Data-OMS-EmploymentHistory\\\"\\n,\\\"Address\\\":{\\n\\\"pxObjClass\\\":\\\"PegaFS-Data-Address\\\"\\n}\\n}\\n,\\\"cashAccDetails\\\":[ \\n{\\n\\\"pxObjClass\\\":\\\"SingleValue\\\"\\n}\\n,{\\n\\\"pxObjClass\\\":\\\"SingleValue\\\"\\n,\\\"value\\\":\\\"USD\\\"\\n}\\n] \\n,\\\"ContactDetails\\\":{\\n\\\"Additionalemailaddress\\\":\\\"shaha@amazon.com\\\"\\n,\\\"AdditionalMobileNumber\\\":\\\"83475784356\\\"\\n,\\\"AreaCodeAdditionalMobileNum\\\":\\\"+28\\\"\\n,\\\"Code\\\":\\\"+65\\\"\\n,\\\"ContactTypeEmail\\\":\\\"true\\\"\\n,\\\"ContactTypePhone\\\":\\\"false\\\"\\n,\\\"EmailAddress\\\":\\\"shah@meta.com\\\"\\n,\\\"Language\\\":\\\"AR\\\"\\n,\\\"MobileNumber\\\":\\\"+6589473874837\\\"\\n,\\\"NotiPref\\\":\\\"2\\\"\\n,\\\"pxObjClass\\\":\\\"SABB-Data-OMS-Party-Ind\\\"\\n}\\n,\\\"CustodianInfo\\\":{\\n\\\"Certificate\\\":\\\"2\\\"\\n,\\\"Dividend\\\":\\\"2\\\"\\n,\\\"IsCustodian\\\":\\\"No\\\"\\n,\\\"pxObjClass\\\":\\\"SABB-Invest-Data-CustodianInfo\\\"\\n,\\\"SalesIncome\\\":\\\"2\\\"\\n}\\n,\\\"CustomerAddressDetails\\\":{\\n\\\"AddressLine3\\\":\\\"foor is floor\\\"\\n,\\\"City\\\":\\\"Burj al Arab\\\"\\n,\\\"Country\\\":\\\"EG\\\"\\n,\\\"DistrictName\\\":\\\"iuhwi\\\"\\n,\\\"PostalCode\\\":\\\"4000383\\\"\\n,\\\"pxObjClass\\\":\\\"SABB-Data-Address\\\"\\n,\\\"RegionName\\\":\\\"abu dhabi regions\\\"\\n,\\\"StreetName\\\":\\\"tower address tower\\\"\\n,\\\"UnitNbrE\\\":\\\"tower aprtments\\\"\\n}\\n,\\\"EmployeeDetails\\\":{\\n\\\"pxObjClass\\\":\\\"SABB-Data-OMS-EmploymentHistory\\\"\\n,\\\"Address\\\":{\\n\\\"pxObjClass\\\":\\\"PegaFS-Data-Address\\\"\\n}\\n}\\n,\\\"FinancialInformation\\\":{\\n\\\"AnnualIncome\\\":\\\"5\\\"\\n,\\\"IsOtherIncomeTxt\\\":\\\"1\\\"\\n,\\\"MonthIncome\\\":\\\"5\\\"\\n,\\\"NetWorthNonSAR\\\":\\\"6\\\"\\n,\\\"OtherIncomeSrc\\\":\\\"5,3,1\\\"\\n,\\\"pxObjClass\\\":\\\"SABB-Data-OMS-Financial\\\"\\n,\\\"TotalMonthlyExpenses\\\":\\\"5\\\"\\n}\\n,\\\"IdDetails\\\":[ \\n{\\n\\\"IdExpDate\\\":\\\"20250531\\\"\\n,\\\"IdExpDateStr\\\":\\\"20250531\\\"\\n,\\\"IdIssueCountry\\\":\\\"JP\\\"\\n,\\\"Idno\\\":\\\"Q8748347\\\"\\n,\\\"IdType\\\":\\\"10\\\"\\n,\\\"pxObjClass\\\":\\\"SABB-Invest-Data-IdDetails\\\"\\n}\\n] \\n,\\\"InvestmentPortfolio\\\":{\\n\\\"DebtInvstratio\\\":\\\"51-75%\\\"\\n,\\\"Duration\\\":\\\"More than 5 years\\\"\\n,\\\"ExistingPortfoliovalue\\\":\\\"9384347\\\"\\n,\\\"ForeignCurrencyTxt\\\":\\\"EUR, CAD, INR\\\"\\n,\\\"InvCountries\\\":\\\"IE, DK, ES\\\"\\n,\\\"InvstGoalAmt\\\":\\\"384783\\\"\\n,\\\"InvstNonKSAValue\\\":\\\"888777\\\"\\n,\\\"InvstObjective\\\":\\\"3,4,6,6\\\"\\n,\\\"InvstRedeem\\\":\\\"More than 5 Years\\\"\\n,\\\"IsExistingPortfolio\\\":\\\"true\\\"\\n,\\\"IsInvstNonKSA\\\":\\\"true\\\"\\n,\\\"PreferAssetTxt\\\":\\\"1\\\"\\n,\\\"pxObjClass\\\":\\\"SABB-Data-OMS-Portfolio\\\"\\n,\\\"RiskApatite\\\":\\\"2\\\"\\n,\\\"ExistingInvestBreakdown\\\":{\\n\\\"DerivativeContracts\\\":\\\"5\\\"\\n,\\\"FixedIncome\\\":\\\"5\\\"\\n,\\\"InvestmentTotal\\\":\\\"100\\\"\\n,\\\"MoneyMrkt\\\":\\\"5\\\"\\n,\\\"OtherInvestment\\\":\\\"5\\\"\\n,\\\"PrivateCredit\\\":\\\"5\\\"\\n,\\\"PrivateEquity\\\":\\\"30\\\"\\n,\\\"PublicEquity\\\":\\\"40\\\"\\n,\\\"pxObjClass\\\":\\\"SABB-Invest-Data-Asset\\\"\\n,\\\"Realestate\\\":\\\"5\\\"\\n}\\n,\\\"TargetInvestBreakdown\\\":{\\n\\\"DerivativeContracts\\\":\\\"4\\\"\\n,\\\"FixedIncome\\\":\\\"4\\\"\\n,\\\"InvestmentTotal\\\":\\\"100\\\"\\n,\\\"MoneyMrkt\\\":\\\"20\\\"\\n,\\\"OtherInvestment\\\":\\\"4\\\"\\n,\\\"PrivateCredit\\\":\\\"4\\\"\\n,\\\"PrivateEquity\\\":\\\"30\\\"\\n,\\\"PublicEquity\\\":\\\"30\\\"\\n,\\\"pxObjClass\\\":\\\"SABB-Invest-Data-Asset\\\"\\n,\\\"Realestate\\\":\\\"4\\\"\\n}\\n}\\n,\\\"MainTaxInformation\\\":{\\n\\\"pxObjClass\\\":\\\"SABB-Data-OMS-Tax\\\"\\n,\\\"FatcaDetails\\\":{\\n\\\"pxObjClass\\\":\\\"SABB-Data-OMS-Tax-Fatca\\\"\\n,\\\"SSN\\\":\\\"3847r68437684\\\"\\n,\\\"USFATCAReportable\\\":\\\"2\\\"\\n}\\n}\\n,\\\"OtherProfessionDetails\\\":{\\n\\\"Description\\\":\\\"Other Profession\\\"\\n,\\\"EmpStatus\\\":\\\"Other\\\"\\n,\\\"OtherEmployment\\\":\\\"Other Profession\\\"\\n,\\\"pxObjClass\\\":\\\"SABB-Data-OMS-EmploymentHistory\\\"\\n}\\n,\\\"PersonalInformation\\\":{\\n\\\"CountryOfBirth\\\":\\\"JP\\\"\\n,\\\"CountryOfCitizenship\\\":\\\"JP\\\"\\n,\\\"CountryOfNationality\\\":\\\"JP\\\"\\n,\\\"CountryOfRegistration\\\":\\\"1\\\"\\n,\\\"FamilyNameEng\\\":\\\"Mansurii\\\"\\n,\\\"FirstName\\\":\\\"SHAHNU\\\"\\n,\\\"Gender\\\":\\\"Female\\\"\\n,\\\"IDIqamaIssueDateHijri\\\":\\\"1970-01-01\\\"\\n,\\\"LastName\\\":\\\"Mansuriii\\\"\\n,\\\"LevelOfEducation\\\":\\\"4\\\"\\n,\\\"MaritalStatus\\\":\\\"4\\\"\\n,\\\"MiddleName\\\":\\\"SHAH\\\"\\n,\\\"NumberOfDependents\\\":\\\"6\\\"\\n,\\\"PlaceOfBirth\\\":\\\" Inokushi\\\"\\n,\\\"pxObjClass\\\":\\\"SABB-Data-OMS-Party-Ind\\\"\\n,\\\"Title\\\":\\\"6\\\"\\n}\\n,\\\"QInvestor\\\":{\\n\\\"ClientType\\\":\\\"High Net Worth Individual\\\"\\n,\\\"Criteria\\\":\\\"Criteria5\\\"\\n,\\\"CustomerClassification\\\":\\\"Qualified\\\"\\n,\\\"FinSecurityInvstdYrs\\\":\\\"FinSecurityInvstdYrs4\\\"\\n,\\\"FinSecurtiesVolume\\\":\\\"FinSecurtiesVolume1\\\"\\n,\\\"HasMarginTransctnsHstry\\\":\\\"false\\\"\\n,\\\"InvestmentType\\\":\\\"Directly\\\"\\n,\\\"Invstmntknwldgeexp\\\":\\\"2\\\"\\n,\\\"IPOClassification\\\":\\\"11\\\"\\n,\\\"IsBeneficialownrofaccntTxt\\\":\\\"1\\\"\\n,\\\"IspastfiveyrsfnanclsecTxt\\\":\\\"1\\\"\\n,\\\"IspracticalExpTxt\\\":\\\"1\\\"\\n,\\\"IsProfDegree\\\":\\\"false\\\"\\n,\\\"IsQualifiedInvestor\\\":\\\"0\\\"\\n,\\\"NomuFlag\\\":\\\"Enabled\\\"\\n,\\\"PastInvstmntHstry\\\":\\\"Privateequity,Moneymarket\\\"\\n,\\\"pxObjClass\\\":\\\"SABB-Data-OMS-QInvestor\\\"\\n,\\\"SourceOfFunds\\\":\\\"Other\\\"\\n,\\\"SubscriptionType\\\":\\\"9\\\"\\n,\\\"TotalvolumeofTrans\\\":\\\"35455\\\"\\n}\\n,\\\"RetirementDetails\\\":{\\n\\\"pxObjClass\\\":\\\"SABB-Data-OMS-EmploymentHistory\\\"\\n}\\n,\\\"RiskProfile\\\":{\\n\\\"IsBenefecialOwnerReltnshipTxt\\\":\\\"1\\\"\\n,\\\"IsBoardOfDirectorTxt\\\":\\\"1\\\"\\n,\\\"IsBusinessNatureJLRATxt\\\":\\\"0\\\"\\n,\\\"IsCliententrustedTxt\\\":\\\"1\\\"\\n,\\\"IsMemberofLstdCmpnyTxt\\\":\\\"0\\\"\\n,\\\"IsPEPTxt\\\":\\\"1\\\"\\n,\\\"IsProminentJobTxt\\\":\\\"1\\\"\\n,\\\"IsRoyalFamilyMemberTxt\\\":\\\"1\\\"\\n,\\\"pxObjClass\\\":\\\"SABB-Data-OMS-RiskProfile\\\"\\n}\\n,\\\"SCCEDD\\\":{\\n\\\"AMLRiskRating\\\":\\\"2\\\"\\n,\\\"pxObjClass\\\":\\\"SABB-Invest-Data-SCCEDD\\\"\\n,\\\"pyNote\\\":\\\"SHAH EDD PASS\\\"\\n,\\\"SCC\\\":\\\"No\\\"\\n,\\\"SCCCAgntRelationIdentified\\\":\\\"No\\\"\\n,\\\"SCCCAgntRelationIdentifiedNotes\\\":\\\"hvgh\\\"\\n,\\\"SCCClientAgentsIdentified\\\":\\\"Yes\\\"\\n,\\\"SCCClientAgentsIdentifiedNotes\\\":\\\"aaaaa\\\"\\n,\\\"SCCClientMoneyLaundering\\\":\\\"Yes\\\"\\n,\\\"SCCClientMoneyLaunderingRemarks\\\":\\\"hggf\\\"\\n,\\\"SCCClientRiskConcern\\\":\\\"No\\\"\\n,\\\"SCCClientRiskConcernRemarks\\\":\\\"jhbhjb\\\"\\n,\\\"SCCCustBusinessActivityNotes\\\":\\\"hgvgh\\\"\\n,\\\"SCCCustHighRiskCategorizedNotes\\\":\\\"hgv\\\"\\n,\\\"SCCCustomerBusinessActivity\\\":\\\"Yes\\\"\\n,\\\"SCCCustomerHighRiskCategorized\\\":\\\"No\\\"\\n,\\\"SCCCustomerOwnership\\\":\\\"No\\\"\\n,\\\"SCCCustOwnershipNotes\\\":\\\"gvghv\\\"\\n,\\\"SCCHighRiskCategoryNotes\\\":\\\"aaaaaxxxx\\\"\\n,\\\"SCCHighRiskCatergory\\\":\\\"Yes\\\"\\n,\\\"SCCHighRiskClassified\\\":\\\"No\\\"\\n,\\\"SCCHighRiskClassifiedRemarks\\\":\\\"jvhjhb\\\"\\n,\\\"SCCLacksGeneralKnowledge\\\":\\\"No\\\"\\n,\\\"SCCLacksGeneralKnowledgeRemarks\\\":\\\"ytytj\\\"\\n,\\\"SCCNegativeClientInfo\\\":\\\"Yes\\\"\\n,\\\"SCCNegativeClientInfoRemarks\\\":\\\"ghfghf\\\"\\n,\\\"SCCOwnersOfJuristicEntry\\\":\\\"Yes\\\"\\n,\\\"SCCOwnersOfJuristicEntryNotes\\\":\\\"ghvghvg\\\"\\n,\\\"SCCUnrelatedBusinessStartegy\\\":\\\"No\\\"\\n,\\\"SCCUnrelatedBusinessStrgyRemarks\\\":\\\"jhbhjb\\\"\\n,\\\"SSCCustomerRiskAssessment\\\":\\\"No\\\"\\n,\\\"SSCCustRiskAssessmentNotes\\\":\\\"ghvghv\\\"\\n,\\\"SSCKYCHesitant\\\":\\\"Yes\\\"\\n,\\\"SSCKYCHesitantRemarks\\\":\\\"tyt\\\"\\n}\\n,\\\"SelfEmployedDetails\\\":{\\n\\\"pxObjClass\\\":\\\"SABB-Data-OMS-EmploymentHistory\\\"\\n}\\n}\\n\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{ESB_URL}}/Customer/kyc/update",
+					"host": [
+						"{{ESB_URL}}"
+					],
+					"path": [
+						"Customer",
+						"kyc",
+						"update"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Kyc",
+			"id": "f1ab30cb-96d1-422d-b028-151ba05e9198",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"msgType\": 308,\r\n    \"channel\": \"102\",\r\n    \"unqReqId\": \"001\",\r\n\t\"customerId\": {{customerId}},\r\n\t\"userID\": {{userID}}\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{ESB_URL}}/Customer/Kyc",
+					"host": [
+						"{{ESB_URL}}"
+					],
+					"path": [
+						"Customer",
+						"Kyc"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
